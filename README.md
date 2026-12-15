@@ -6,8 +6,8 @@
 
 | 图标 | 插件 | 原始链接 | 一键导入 |
 | --- | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/zwjtano/icons/main/icons/bilibili.png" width="42" height="42" /> | 哔哩哔哩自定义插件 | [原始文件](https://raw.githubusercontent.com/zwjtano/loon-/master/Plugins/bilibili.lpx) | [导入 Loon](https://zwjtano.github.io/loon-/import/bilibili.html) |
-| <img src="https://raw.githubusercontent.com/zwjtano/icons/main/icons/bilibili.png" width="42" height="42" /> | 哔哩哔哩 + Global（正式版） | [原始文件](https://raw.githubusercontent.com/zwjtano/loon-/master/Plugins/bilibili-global.lpx) | 在 Loon 中添加左侧原始链接 |
+| <img src="https://raw.githubusercontent.com/zwjtano/icons/main/icons/bilibili.png" width="42" height="42" /> | 哔哩哔哩 + Global（正式版，默认入口） | [原始文件](https://raw.githubusercontent.com/zwjtano/loon-/master/Plugins/bilibili-global.lpx) | [导入 Global 整合版](https://zwjtano.github.io/loon-/import/bilibili.html) |
+| <img src="https://raw.githubusercontent.com/zwjtano/icons/main/icons/bilibili.png" width="42" height="42" /> | 哔哩哔哩核心净化版（不含 Global） | [原始文件](https://raw.githubusercontent.com/zwjtano/loon-/master/Plugins/bilibili.lpx) | [仅导入核心版](https://zwjtano.github.io/loon-/import/bilibili-core.html) |
 
 ## 插件功能
 

@@ -12,6 +12,17 @@ const plugin = fs.readFileSync(path.join(root, 'Plugins/bilibili-global.lpx'), '
 const lines = plugin.split(/\r?\n/);
 const viewUrl = 'https://grpc.biliapi.net/bilibili.app.viewunite.v1.View/View';
 
+test('default import entry retains Global and the core entry remains separate', () => {
+  const entry = fs.readFileSync(path.join(root, 'docs/import/bilibili.html'), 'utf8');
+  assert.ok(entry.includes('plugin=https://raw.githubusercontent.com/zwjtano/loon-/master/Plugins/bilibili-global.lpx'));
+  assert.ok(!entry.includes('plugin=https://raw.githubusercontent.com/zwjtano/loon-/master/Plugins/bilibili.lpx'));
+  const core = fs.readFileSync(path.join(root, 'docs/import/bilibili-core.html'), 'utf8');
+  assert.ok(core.includes('plugin=https://raw.githubusercontent.com/zwjtano/loon-/master/Plugins/bilibili.lpx'));
+  for (const name of ['globalEnabled', 'globalForceHost', 'globalLocales', 'globalProxyCHN', 'globalProxyHKG', 'globalProxyMAC', 'globalProxyTWN', 'globalStorage', 'globalLogLevel']) {
+    assert.ok(plugin.includes(`\n${name}=`), name);
+  }
+});
+
 function variable(value) {
   const out = [];
   do { const part = value & 127; value >>>= 7; out.push(part | (value ? 128 : 0)); } while (value);
