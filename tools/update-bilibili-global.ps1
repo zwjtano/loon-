@@ -70,7 +70,7 @@ $engine = $engine.Replace('/*__AD_RESPONSE__*/', $adResponse)
 $engineVersion = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($engine))).ToLowerInvariant().Substring(0, 12)
 
 $rawBase = "https://raw.githubusercontent.com/zwjtano/loon-/master"
-$allArguments = '${globalEnabled}, ${globalForceHost}, ${globalLocales}, ${globalProxyCHN}, ${globalProxyHKG}, ${globalProxyMAC}, ${globalProxyTWN}, ${globalStorage}, ${globalLogLevel}, ${displayUpList}, ${purifyComment}, ${sponsorBlock}, ${logLevel}'
+$allArguments = '${globalEnabled}, ${globalForceHost}, ${globalLocales}, ${globalProxyCHN}, ${globalProxyHKG}, ${globalProxyMAC}, ${globalProxyTWN}, ${globalStorage}, ${globalLogLevel}, ${displayUpList}, ${purifyComment}, ${bsb}, ${optimizeCdn}, ${cdnHost}, ${logLevel}'
 $globalArgumentLines = @'
 globalEnabled=switch, true, false, tag=开启「Global」, desc=整合版内置 Global；不要同时启用独立 Global 或原净化插件
 globalForceHost=select, "1", "0", "2", tag=Global「CDN类型」, desc=1 HTTP；0 IP；2 HTTPS

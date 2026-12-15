@@ -30,7 +30,7 @@
 
 ### Global 整合版
 
-**正式版本：[v1.0.2](https://github.com/zwjtano/loon-/releases/tag/bilibili-global-v1.0.2)**。仓库版本号与 Global 上游版本独立；插件内日期显示本仓库的发布时间。
+**正式版本：[v1.0.3](https://github.com/zwjtano/loon-/releases/tag/bilibili-global-v1.0.3)**。仓库版本号与 Global 上游版本独立；插件内日期显示本仓库的发布时间。
 
 在一份插件内整合自定义净化与 [Biliverse Global](https://github.com/Biliverse/Global) 的地区识别、地区线路、全区搜索、CDN 类型和 BoxJS 设置，避免独立插件争抢同一响应。直播推荐、竖屏视频、热搜、搜索推荐及默认搜索词均可独立设置。只需要净化功能时，可使用不含 Global 的核心版 `Plugins/bilibili.lpx`。
 
@@ -56,6 +56,8 @@ Global 使用官方最新 Release 构建，下载资源经 GitHub 提供的 SHA2
 
 ### 空降助手
 
+跟随上游新版参数：空降开关使用 `bsb`，新增 `bsbHost`（接口域名）、`bsbPolicy`（查询策略）、`optimizeCdn` 和 `cdnHost`。从旧版更新后请重新确认空降开关，旧 `sponsorBlock` 保存值不会自动迁移。空降查询策略默认 `DIRECT`，避免引用不存在的 `Bypass` 策略组；需要代理时填写自己的实际策略名称。CDN 优化沿用上游开关，遇到播放异常可先关闭该项验证。
+
 核心版和 Global 整合版均接入上游原版 `request.js` 的弹幕及 `ViewProgress` 请求处理，受「空降助手」开关控制，不包含本地修改 Chronos 的兼容实验。
 
 [脚本作者说明](https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md)：哔哩哔哩 App 9.17.0 及以上启用强制 RSA 验签，空降助手改为在章节进度条标记广告，需手动点击章节跳转，并非自动跳过。旧版客户端是否可自动空降仍取决于上游适配、弹幕及资源加载情况。片段来自社区标注；视频没有标注、空降接口或代理不可用时不会产生空降标记。
@@ -65,6 +67,8 @@ Global 使用官方最新 Release 构建，下载资源经 GitHub 提供的 SHA2
 哔哩哔哩插件已配置 GitHub Actions 自动更新，每 30 分钟检查一次上游（计划在每小时第 7、37 分钟运行，GitHub 调度可能延迟）。有变化时自动提交，没有变化时不提交。同步后会重新套用本地自定义开关和脚本规则，并通过配置回归测试后再发布；检查失败时保留仓库原版本。
 
 插件的 `#!date` 使用本仓库实际准备发布时的北京时间，不再沿用上游日期。插件配置或相关脚本有变化时刷新日期，无变化的定时检查保留原日期；仅 Global 内置脚本变化时不刷新核心版日期。手动生成插件后、通过 API 发布前，运行 `node tools/prepare-bilibili-release.cjs`；仅修正发布日期可添加 `--force`。
+
+自动同步失败时会在仓库创建去重的 `[Sync health]` Issue，恢复成功后自动关闭。GitHub 通知是否送达取决于你的仓库关注和通知设置；定时任务频率是计划值，不保证每半小时实际执行。
 
 同一次自动同步也会生成 Global 整合版，更新 Global 官方 Release 和上游净化脚本，并运行整合回归测试。核心版和整合版共享的自定义脚本仍会保留。可手动生成整合版：
 

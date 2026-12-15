@@ -196,7 +196,9 @@ $insertAfter = '(?m)^(displayUpList=.*)$'
 $argumentBlock = '$1' + "`n" + ($arguments -join "`n")
 $content = $content -replace $insertAfter, $argumentBlock
 $sponsorDescription = ConvertFrom-Base64Utf8 "OS4xNy4w5Y+K5Lul5LiK5qCH6K6w5bm/5ZGK56ug6IqC77yM6ZyA5omL5Yqo54K55Ye76Lez6L2s77yb5pen54mI6Ieq5Yqo56m66ZmN6KeG5LiK5ri46YCC6YWN77yb5LuF5a+55pyJ56S+5Yy65qCH5rOo55qE6KeG6aKR55Sf5pWI"
-$content = $content -replace '(?m)^(sponsorBlock=.*?desc=).*$', ('${1}' + $sponsorDescription)
+$content = $content -replace '(?m)^((?:bsb|sponsorBlock)=.*?desc=).*$', ('${1}' + $sponsorDescription)
+# Upstream's Bypass policy is not guaranteed to exist in the user's profile.
+$content = $content -replace '(?m)^(bsbPolicy=input, )"Bypass"', '$1"DIRECT"'
 
 $repoRawBase = "https://raw.githubusercontent.com/zwjtano/loon-/master"
 $searchSquareTag = ConvertFrom-Base64Utf8 "6L+H5ruk5pCc57Si5o6o6I2Q"
@@ -209,7 +211,7 @@ $minePageTag = ConvertFrom-Base64Utf8 "57K+566A5oiR55qE6aG16Z2i"
 $minePageScript = "http-response ^https:\/\/app\.bilibili\.com\/x\/v2\/account\/mine script-path=$repoRawBase/Scripts/bilibili/mine.js, requires-body=true, tag=$minePageTag, enable={customizeMinePage}"
 $feedIndexTag = ConvertFrom-Base64Utf8 "6L+H5ruk6aaW6aG15o6o6I2Q5rWB"
 $feedIndexScript = "http-response ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index script-path=$repoRawBase/Scripts/bilibili/feed-index.js, requires-body=true, tag=$feedIndexTag, argument=[{customizeHomeFeed},{filterVerticalVideo},{filterLive}]"
-$viewProgressScript = 'request if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.view(?:unite)?\.v1\.View\/ViewProgress$/i then script("https://rucu6.pages.dev/Scripts/bilibili/request.js", {${logLevel}}) with enable=${sponsorBlock}, tag="SponsorBlock ViewProgress", timeout=10, requires_body=true, binary_body_mode=true'
+$viewProgressScript = 'request if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.view(?:unite)?\.v1\.View\/ViewProgress$/i then script("https://rucu6.pages.dev/Scripts/bilibili/request.js", {${bsbHost}, ${bsbPolicy}, ${logLevel}}) with enable=${bsb}, tag="SponsorBlock ViewProgress", timeout=10, requires_body=true, binary_body_mode=true'
 
 $lines = $content -split "`n"
 $hasViewProgressRequest = @($lines | Where-Object { $_ -match '^request if ' -and $_.Contains('ViewProgress') -and $_.Contains('Scripts/bilibili/request.js') }).Count -gt 0

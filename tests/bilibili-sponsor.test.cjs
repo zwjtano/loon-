@@ -11,7 +11,9 @@ const root = path.resolve(__dirname, '..');
 test('both variants connect ViewProgress to one sponsor-gated upstream request script', () => {
   for (const file of ['bilibili.lpx', 'bilibili-global.lpx']) {
     const lines = fs.readFileSync(path.join(root, 'Plugins', file), 'utf8').split(/\r?\n/);
-    assert.match(lines.find(line => line.startsWith('sponsorBlock=')), /9\.17\.0/);
+    assert.match(lines.find(line => line.startsWith('bsb=')), /9\.17\.0/);
+    assert.ok(lines.some(line => line.startsWith('bsbPolicy=input, "DIRECT"')));
+    for (const name of ['bsbHost', 'optimizeCdn', 'cdnHost']) assert.ok(lines.some(line => line.startsWith(`${name}=`)), name);
     const rules = lines.filter(line => line.startsWith('request if ') && line.includes(' then script(')).map(line => ({
       line, regex: new RegExp(line.match(/~= \/(.+)\/i? then/)[1], 'i'),
     }));
@@ -20,7 +22,7 @@ test('both variants connect ViewProgress to one sponsor-gated upstream request s
         const matched = rules.filter(rule => rule.regex.test(`https://${host}/bilibili.app.${endpoint}.v1.View/ViewProgress`));
         assert.equal(matched.length, 1, `${file}: ${host}/${endpoint}`);
         assert.ok(matched[0].line.includes('https://rucu6.pages.dev/Scripts/bilibili/request.js'));
-        for (const setting of ['enable=${sponsorBlock}', '${logLevel}', 'timeout=10', 'requires_body=true', 'binary_body_mode=true']) {
+        for (const setting of ['enable=${bsb}', '${bsbHost}', '${bsbPolicy}', '${logLevel}', 'timeout=10', 'requires_body=true', 'binary_body_mode=true']) {
           assert.ok(matched[0].line.includes(setting), setting);
         }
       }
@@ -58,7 +60,7 @@ if (process.env.BILIBILI_REQUEST_SCRIPT_PATH) {
     return Buffer.concat([header, payload]);
   }
 
-  async function run(endpoint, { version = 91700000, compressed = false, segments = true, failService = false } = {}) {
+  async function run(endpoint, { version = 91700000, compressed = false, segments = true, failService = false, options = {} } = {}) {
     const network = [];
     const logs = [];
     let complete;
@@ -73,7 +75,7 @@ if (process.env.BILIBILI_REQUEST_SCRIPT_PATH) {
     const sandbox = {
       URL, TextEncoder, TextDecoder, Uint8Array, ArrayBuffer, DataView,
       console: { log: (...args) => logs.push(args.join(' ')) },
-      $loon: 'Loon', $request: request, $argument: { logLevel: 'error' },
+      $loon: 'Loon', $request: request, $argument: { logLevel: 'error', ...options },
       $utils: { ungzip: bytes => Uint8Array.from(zlib.gunzipSync(bytes)) },
       $persistentStore: { read() { return null; }, write() { return true; } },
       $httpClient: {
@@ -107,7 +109,7 @@ if (process.env.BILIBILI_REQUEST_SCRIPT_PATH) {
         assert.equal(body.readUInt32BE(1), body.length - 5);
         assert.ok(body.includes(unknown));
         assert.ok(body.includes(Buffer.from('\u5e7f\u544a')));
-        assert.ok(network.some(url => url.startsWith('https://bsbsb.top/api/skipSegments?') && url.includes('cid=2')));
+        assert.ok(network.some(url => url.startsWith('https://bsb.prts.cc/api/skipSegments?') && url.includes('cid=2')));
         assert.equal(network.length, 2);
       });
     }
@@ -121,6 +123,17 @@ if (process.env.BILIBILI_REQUEST_SCRIPT_PATH) {
       assert.ok(!body.includes(Buffer.from('\u5e7f\u544a')));
     });
   }
+
+  test('new upstream bsb switch can disable chapter injection', async () => {
+    const { result } = await run('app.viewunite.v1.View/ViewProgress', { options: { bsb: false } });
+    assert.ok(!Buffer.from(result.response.body).includes(Buffer.from('\u5e7f\u544a')));
+  });
+
+  test('new upstream sponsor host setting is forwarded to the lookup', async () => {
+    const { result, network } = await run('app.viewunite.v1.View/ViewProgress', { options: { bsbHost: 'fixture.example.invalid', bsbPolicy: 'DIRECT' } });
+    assert.ok(network.some(url => url.startsWith('https://fixture.example.invalid/api/skipSegments?')));
+    assert.ok(Buffer.from(result.response.body).includes(Buffer.from('\u5e7f\u544a')));
+  });
 
   test('legacy clients still receive upstream airborne danmaku', async () => {
     const { result, network } = await run('community.service.dm.v1.DM/DmSegMobile', { version: 91600000 });

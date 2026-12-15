@@ -59,7 +59,7 @@ test('popular page retains upstream script arguments', () => {
   assert.ok(!rule.includes('enable='), 'Core ad cleanup must run even with hot search disabled');
   assert.ok(rule.includes('Scripts/bilibili/popular.js'));
   assert.ok(rule.includes('${filterHotSearch}'));
-  for (const argument of ['displayUpList', 'purifyComment', 'sponsorBlock', 'logLevel']) {
+  for (const argument of ['displayUpList', 'purifyComment', 'bsb', 'optimizeCdn', 'cdnHost', 'logLevel']) {
     assert.ok(rule.includes('${' + argument + '}'), argument);
   }
 });
@@ -103,10 +103,10 @@ test('sync helper emits syntax-appropriate enable references without duplicates'
 
 test('playback uses upstream scripts, not the reverted experiment', () => {
   assert.ok(!plugin.includes('response-playback.js'));
-  assert.ok(only('DM\\/DmSegMobile').includes('enable=${sponsorBlock}'));
+  assert.ok(only('DM\\/DmSegMobile').includes('enable=${bsb}'));
   const rule = only('viewunite\\.v1\\.View\\/(?:AIRelateAsync|RelatesFeed|View|ViewProgress)');
   assert.ok(rule.includes('https://rucu6.pages.dev/Scripts/bilibili/response.js'));
-  assert.ok(rule.includes('${sponsorBlock}'));
+  assert.ok(rule.includes('${bsb}'));
 });
 
 test('merged upstream response rules expand without losing or duplicating endpoints', () => {

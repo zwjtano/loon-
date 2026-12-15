@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update:
@@ -65,4 +66,28 @@ jobs:
           const commit = api('git/commits', 'POST', { message: 'chore: update bilibili plugin from upstream', tree: tree.sha, parents: [parent] });
           api(`git/refs/heads/${branch}`, 'PATCH', { sha: commit.sha, force: false });
           console.log(`Published ${commit.sha} through the GitHub API.`);
+          NODE
+
+      - name: Report sync health
+        if: always() && !cancelled()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYNC_STATUS: ${{ job.status }}
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          function api(path, method = 'GET', body) {
+            const args = ['api', `repos/${process.env.GITHUB_REPOSITORY}/${path}`, '--method', method];
+            if (body !== undefined) args.push('--input', '-');
+            return JSON.parse(execFileSync('gh', args, { encoding: 'utf8', input: body === undefined ? undefined : JSON.stringify(body) }));
+          }
+          const title = '[Sync health] Bilibili upstream update failed';
+          const issue = api('issues?state=open&per_page=100').find(value => !value.pull_request && value.title === title);
+          if (process.env.SYNC_STATUS === 'failure' && !issue) {
+            const url = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            api('issues', 'POST', { title, body: `Automatic sync failed and the previously published version was retained. Review the failed run: ${url}\n\nThis issue is deduplicated and closes automatically after a successful sync.` });
+          } else if (process.env.SYNC_STATUS === 'success' && issue) {
+            api(`issues/${issue.number}`, 'PATCH', { state: 'closed', state_reason: 'completed' });
+          }
           NODE
