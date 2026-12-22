@@ -2,7 +2,7 @@
 #!desc=没有广告的哔哩哔哩更值得干杯。
 #!author=RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], 可莉🅥[https://gitlab.com/lodepuly/vpn_tool], zwjtano[https://github.com/zwjtano]
 #!icon=https://raw.githubusercontent.com/zwjtano/icons/main/icons/bilibili.png
-#!date=2026-12-22 06:55
+#!date=2026-12-23 07:29
 #!loon_version=3.5.1(978)
 
 [Argument]
@@ -32,9 +32,9 @@ logLevel=select, "error", "warn", "info", "debug", "off", tag=配置「日志等
 
 [Rule]
 # P2P端口
-DEST-PORT,4480,REJECT-NO-DROP
-DEST-PORT,4483,REJECT-NO-DROP
-DEST-PORT,9102,REJECT-NO-DROP
+DEST-PORT, 4480, REJECT-NO-DROP
+DEST-PORT, 4483, REJECT-NO-DROP
+DEST-PORT, 9102, REJECT-NO-DROP
 
 # 禁用STUN & P2P
 AND, ((DOMAIN-SUFFIX, chat.bilibili.com), (OR, ((DOMAIN-KEYWORD, stun), (DOMAIN-KEYWORD, tracker), (DOMAIN-KEYWORD, p2p)))), REJECT
@@ -52,8 +52,8 @@ DOMAIN, app.biliapi.net, REJECT
 DOMAIN, dns.google, REJECT
 
 # 开屏广告
-URL-REGEX, "^http:\/\/upos-sz-static\.bilivideo\.com\/ssaxcode\/\w{2}\/\w{2}\/\w{32}-1-SPLASH", REJECT-VIDEO-NO-DROP
 URL-REGEX, "^http:\/\/[\d\.]+:8000\/v1\/resource\/\w{32}-1-SPLASH", REJECT-VIDEO-NO-DROP
+URL-REGEX, "^http:\/\/upos-sz-static\.bilivideo\.com\/ssaxcode\/\w{2}\/\w{2}\/\w{32}-1-SPLASH", REJECT-VIDEO-NO-DROP
 
 [Rewrite]
 # 哔哩哔哩漫画 广告

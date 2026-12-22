@@ -2,7 +2,7 @@
 #!desc=整合哔哩哔哩去广告与 Global 地区线路、全区搜索、CDN 和 BoxJS 功能，支持首页自定义、搜索净化、直播及竖屏推荐过滤。仅启用此插件，并填写实际存在的地区策略组。
 #!author=RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], 可莉🅥[https://gitlab.com/lodepuly/vpn_tool], zwjtano[https://github.com/zwjtano], VirgilClyne[https://github.com/VirgilClyne]
 #!icon=https://raw.githubusercontent.com/zwjtano/icons/main/icons/bilibili.png
-#!date=2026-12-22 06:55
+#!date=2026-12-23 07:29
 #!loon_version=3.5.1(983)
 
 [Argument]
@@ -41,9 +41,9 @@ logLevel=select, "error", "warn", "info", "debug", "off", tag=配置「日志等
 
 [Rule]
 # P2P端口
-DEST-PORT,4480,REJECT-NO-DROP
-DEST-PORT,4483,REJECT-NO-DROP
-DEST-PORT,9102,REJECT-NO-DROP
+DEST-PORT, 4480, REJECT-NO-DROP
+DEST-PORT, 4483, REJECT-NO-DROP
+DEST-PORT, 9102, REJECT-NO-DROP
 
 # 禁用STUN & P2P
 AND, ((DOMAIN-SUFFIX, chat.bilibili.com), (OR, ((DOMAIN-KEYWORD, stun), (DOMAIN-KEYWORD, tracker), (DOMAIN-KEYWORD, p2p)))), REJECT
@@ -57,8 +57,8 @@ AND, ((DOMAIN-SUFFIX, chat.bilibili.com), (OR, ((DOMAIN-KEYWORD, stun), (DOMAIN-
 DOMAIN, dns.google, REJECT
 
 # 开屏广告
-URL-REGEX, "^http:\/\/upos-sz-static\.bilivideo\.com\/ssaxcode\/\w{2}\/\w{2}\/\w{32}-1-SPLASH", REJECT-VIDEO-NO-DROP
 URL-REGEX, "^http:\/\/[\d\.]+:8000\/v1\/resource\/\w{32}-1-SPLASH", REJECT-VIDEO-NO-DROP
+URL-REGEX, "^http:\/\/upos-sz-static\.bilivideo\.com\/ssaxcode\/\w{2}\/\w{2}\/\w{32}-1-SPLASH", REJECT-VIDEO-NO-DROP
 
 [Rewrite]
 response if ${globalEnabled} == true && ${url} ~= /^https:\/\/(?:biliverse\.github\.io|app\.bilibili\.com)\/api\/Global(?:\?.*)?$/ then response.body.mock_file("json", "https://github.com/Biliverse/Global/releases/download/v0.9.3/BiliBili.Global.boxjs.json", 200) | response.header.set("X-PreferencePanes-Version", "0.9.3") | response.header.set("Cache-Control", "no-store")
