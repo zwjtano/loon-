@@ -2,7 +2,7 @@
 #!desc=没有广告的哔哩哔哩更值得干杯。
 #!author=RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], 可莉🅥[https://gitlab.com/lodepuly/vpn_tool], zwjtano[https://github.com/zwjtano]
 #!icon=https://raw.githubusercontent.com/zwjtano/icons/main/icons/bilibili.png
-#!date=2026-12-23 07:29
+#!date=2026-12-26 06:08
 #!loon_version=3.5.1(978)
 
 [Argument]
@@ -12,7 +12,7 @@ optimizeRequest=switch, true, false, tag=开启「评论区」加载优化, desc
 purifyComment=switch, true, false, tag=过滤「评论区」置顶广告, desc=true:开启 false:关闭
 bsbHost=input, "bsb.prts.cc", tag=配置「空降助手」域名, desc=脚本拉取空降片段的域名
 bsbPolicy=input, "DIRECT", tag=配置「空降助手」策略, desc=拉取空降片段走的策略组，DIRECT 为直连
-cdnHost=select, "upos-sz-mirrorcos.bilivideo.com", "upos-sz-mirrorali.bilivideo.com", "upos-sz-mirrorcosov.bilivideo.com", "upos-sz-mirroraliov.bilivideo.com", tag=配置「自定义CDN」, desc=cos:腾讯云 ali:阿里云 cosov:腾讯云海外 aliov:阿里云海外
+cdnHost=select, "upos-sz-mirrorcos.bilivideo.com", "upos-sz-mirrorcosb.bilivideo.com", "upos-sz-mirrorcoso1.bilivideo.com", "upos-sz-mirrorali.bilivideo.com", "upos-sz-mirroralib.bilivideo.com", "upos-sz-mirroralio1.bilivideo.com", "upos-sz-mirrorcosov.bilivideo.com", "upos-sz-mirroraliov.bilivideo.com", tag=配置「自定义CDN」, desc=cos:腾讯云；ali:阿里云；cosov:腾讯云海外；aliov:阿里云海外
 displayUpList=select, "show", "hide", "auto", tag=配置「最常访问」, desc=show:始终显示 hide:始终隐藏 auto:仅当列表中存在直播状态时显示
 customizeDynamicPage=switch, true, false, tag=精简「动态页」, desc=- true: 开启\n- false: 关闭
 customizeHomeTabs=switch, true, false, tag=自定义「首页顶部标签」, desc=- true: 按下方列表保留频道\n- false: 不处理顶部频道
